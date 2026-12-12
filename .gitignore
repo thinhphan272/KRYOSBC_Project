@@ -1,0 +1,50 @@
+# ====================================================================
+# Git Ignore chuẩn hóa cho Dự án SmartChain (Java, Node, C++, Docker)
+# ====================================================================
+
+# 1. Môi trường & Mật khẩu nhạy cảm
+.env
+.env.local
+*.pem
+*.key
+
+# 2. Phân hệ Backend Java (Maven / Spring Boot)
+backend/target/
+backend/.mvn/
+backend/*.log
+backend/.flattened-pom.xml
+
+# 3. Phân hệ Frontend & Mobile (Node.js / React / Vite / Expo)
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+frontend/.pnpm-debug.log*
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+
+# 4. Phân hệ IoT Embedded (PlatformIO / Wokwi)
+firmware/.pio/
+firmware/.pioenvs/
+firmware/.piolibdeps/
+firmware/*.bin
+firmware/*.elf
+
+# 5. Dữ liệu Docker Volumes & Dữ liệu CSDL cục bộ
+docker/data/
+*.rdb
+*.dump
+*.csv.tmp
+
+# 7. Công cụ nội bộ tải về
+tools/
+*.exe
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
