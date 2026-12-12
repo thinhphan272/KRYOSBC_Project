@@ -1,0 +1,97 @@
+name: SmartChain Enterprise CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  backend-test:
+    name: Spring Boot 3.2 Backend (JUnit 5 + ECDSA + RBAC)
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: rootpassword
+          MYSQL_DATABASE: supermarket_db
+          MYSQL_USER: superuser
+          MYSQL_PASSWORD: superpassword
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -u superuser -psuperpassword"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+      mongodb:
+        image: mongo:6.0
+        env:
+          MONGO_INITDB_ROOT_USERNAME: mongoadmin
+          MONGO_INITDB_ROOT_PASSWORD: mongopassword
+          MONGO_INITDB_DATABASE: supermarket_mongo
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd="mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+      redis:
+        image: redis:7.0-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    defaults:
+      run:
+        working-directory: ./backend
+    env:
+      MYSQL_HOST: 127.0.0.1
+      MONGO_HOST: 127.0.0.1
+      MONGO_USER: mongoadmin
+      MONGO_PASSWORD: mongopassword
+      REDIS_HOST: 127.0.0.1
+      REDIS_PASSWORD: ""
+      JWT_SECRET: CI_TEST_ONLY_SECRET_KEY_MINIMUM_32_BYTES_2026!
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Eclipse Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Run Maven Unit & Integration Tests
+        run: mvn clean test -B
+
+  frontend-build:
+    name: React 18 + Vite Frontend Bundle Verification
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: ./frontend/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Production SPA Bundle
+        run: npm run build
+
