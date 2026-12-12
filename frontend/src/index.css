@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: only light;
+    background-color: #F4F6F4;
+    color: #0F172A;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    background-color: #060B0D;
+    color: #F1F5F9;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    color: #0F172A;
+    background-color: #F4F6F4;
+    background-image:
+      radial-gradient(at 8% 10%, rgba(224, 206, 184, 0.42) 0px, transparent 52%),
+      radial-gradient(at 88% 14%, rgba(180, 214, 198, 0.38) 0px, transparent 48%),
+      radial-gradient(at 78% 88%, rgba(160, 208, 184, 0.34) 0px, transparent 52%),
+      radial-gradient(at 15% 88%, rgba(212, 224, 222, 0.36) 0px, transparent 52%);
+    background-attachment: fixed;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark, html.dark body, .dark body {
+    color: #F1F5F9;
+    background-color: #060B0D;
+    background-image:
+      radial-gradient(at 12% 14%, rgba(15, 41, 51, 0.80) 0px, transparent 55%),
+      radial-gradient(at 88% 18%, rgba(19, 78, 74, 0.44) 0px, transparent 52%),
+      radial-gradient(at 74% 88%, rgba(46, 111, 64, 0.26) 0px, transparent 54%),
+      radial-gradient(at 16% 86%, rgba(11, 28, 34, 0.70) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'IBM Plex Mono', 'SF Mono', Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input, select, textarea, button {
+    color: inherit;
+  }
+}
+
+/* Hide scrollbar for clean horizontal mobile docks */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Momentum Hatching & Heatmap Tokens */
+.heat-0 {
+  background-color: rgba(19, 78, 74, 0.04);
+}
+
+.heat-1 {
+  background-image: repeating-linear-gradient(45deg, #134E4A 0, #134E4A 2px, transparent 2px, transparent 6px);
+  background-color: rgba(19, 78, 74, 0.08);
+}
+
+.heat-2 {
+  background-color: #134E4A;
+}
+
+.legend-hatched {
+  background-image: repeating-linear-gradient(45deg, #134E4A 0, #134E4A 2px, transparent 2px, transparent 6px);
+}
+
+.legend-half {
+  background-color: rgba(19, 78, 74, 0.45);
+}
+
+.legend-solid {
+  background-color: #134E4A;
+}
+
+.legend-solidDark {
+  background-color: #B03A0A;
+}
+
+.legend-hatched, .legend-half, .legend-solid, .legend-solidDark {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* Clean Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(19, 78, 74, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #134E4A;
+}
